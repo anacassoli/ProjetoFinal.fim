@@ -1,60 +1,91 @@
+
 import "../styles/home.css";
 import { useEffect } from "react";
 
 export default function Home() {
 
-  useEffect(() => { //serve para executar um código automaticamente.
+  useEffect(() => {
+    const token = localStorage.getItem("jwtToken");
 
-    const token = localStorage.getItem("jwtToken"); // Busca o token JWT salvo no navegador após o login
-
-    if (!token) { // se não existir token, o usuário não fez logout ou não tem autenticação
-      window.location.href = "/"; // redireciona para a página de login
+    if (!token) {
+      window.location.href = "/";
     }
-
   }, []);
 
-// função de logout (sair do sistema)
-function logout() {
-// remove o token de autenticação do navegador
-localStorage.removeItem("jwtToken");
+  // Função de logout
+  function logout() {
+    localStorage.removeItem("jwtToken");
+    window.location.href = "/";
+  }
 
-// redireciona para a página de login
-window.location.href = "/";
-}
+  return (
+    <div className="container">
 
-return (
-<div className="container">
+      {/* CABEÇALHO */}
+      <header className="header">
 
-{/* botão de sair */}
-<button className="logout-btn" onClick={logout}>
-Sair
-</button>
+        <div>
+          <h1 className="logo">
+            Bio<span>Vest</span>
+          </h1>
 
-{/* título do sistema */}
-<h1>BioVest</h1>
+          <p className="subtitle">
+            SEU UNIVERSO DE BIOLOGIA
+          </p>
+        </div>
 
-{/* descrição do sistema */}
-<p>Sistema de Questões de Biologia para Vestibulares</p>
+        <button className="logout-btn" onClick={logout}>
+          Sair
+        </button>
 
-{/* botões de navegação */}
-<div className="botoes">
+      </header>
 
-{/* página de temas */}
-<a href="/tema" className="botao">
-Temas
-</a>
+      {/* BOAS-VINDAS */}
+      <section className="welcome">
 
-{/* página de anos */}
-<a href="/ano" className="botao">
-Anos
-</a>
+        <p className="welcome-small">
+          OLÁ, ESTUDANTE! 👋
+        </p>
 
-{/* página de vestibulares */}
-<a href="/vestibular" className="botao">
-Vestibulares
-</a>
+        <h2>
+          Aprenda Biologia
+          <br />
+          de um jeito <span>simples.</span>
+        </h2>
 
-</div>
-</div>
-);
+        <p className="welcome-description">
+          Explore conteúdos, estude para vestibulares
+          e teste seus conhecimentos.
+        </p>
+
+        <div className="decorative">
+          <span>🧬</span>
+          <span>🌿</span>
+          <span>🔬</span>
+        </div>
+
+      </section>
+
+      {/* CONTEÚDOS */}
+      <section className="contents">
+
+        <div className="section-header">
+          <h2>Explore as questões</h2>
+          <p>Encontre questões e pratique seus conhecimentos</p>
+        </div>
+
+        <div className="botoes">
+
+          <a href="/tema" className="botao">
+            <span className="card-emoji">🧬</span>
+            <h3>Questões</h3>
+            <p>Pesquise por tema, ano ou vestibular</p>
+          </a>
+
+        </div>
+
+      </section>
+
+    </div>
+  );
 }

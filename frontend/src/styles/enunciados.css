@@ -1,283 +1,253 @@
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
   font-family: Arial, sans-serif;
 }
 
-/* Fundo geral da página */
-body{
-  background:#104d20;
+/* FUNDO GERAL */
+body {
+  background: #F5F9F5;
 }
 
-/*CONTEÚDO PRINCIPAL*/
-
-.conteudo{
-  /* Ocupa pelo menos toda a altura da tela */
-  min-height:100vh;
-  /* Espaçamento interno */
-  padding:40px 20px;
-  /* Centraliza os textos */
-  text-align:center;
-  /* Texto branco */
-  color:white;
+/* CONTEÚDO PRINCIPAL */
+.conteudo {
+  min-height: 100vh;
+  padding: 35px 5%;
+  text-align: center;
+  color: #183D2B;
 }
 
-/* Título principal */
-.conteudo h1{
-  /* Tamanho grande */
-  font-size:42px;
-  /* Espaço abaixo */
-  margin-bottom:30px;
+/* TÍTULO */
+.conteudo h1 {
+  font-size: 29px;
+  font-weight: 900;
+  color: #183D2B;
+  margin-bottom: 25px;
 }
 
-/*BOTÕES DE NAVEGAÇÃO*/
-
-.nav-buttons{
-  /* Botões lado a lado */
-  display:flex;
-  /* Centraliza horizontalmente */
-  justify-content:center;
-  /* Espaço entre os botões */
-  gap:15px;
-  /* Espaço abaixo */
-  margin-bottom:25px;
-  /* Quebra linha se faltar espaço */
-  flex-wrap:wrap;
+/* NAVEGAÇÃO */
+.nav-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
 }
 
-/* Remove sublinhado dos links */
-.nav-buttons a{
-  text-decoration:none;
+.nav-buttons a {
+  text-decoration: none;
 }
 
-/* Botões de navegação */
-.nav-buttons button{
-  /* Largura mínima */
-  min-width:120px;
-  /* Espaçamento interno */
-  padding:12px 20px;
-  /* Remove borda */
-  border:none;
-  /* Bordas arredondadas */
-  border-radius:8px;
-  /* Mãozinha ao passar o mouse */
-  cursor:pointer;
-  /* Fundo verde claro */
-  background:#b9dfc8;
-  /* Texto verde */
-  color:#1f7a37;
-  /* Negrito */
-  font-weight:bold;
-  /* Animação suave */
-  transition:0.3s;
-}
-
-/* Hover */
-.nav-buttons button:hover{
-  /* Fundo verde escuro */
-  background:#4fa36b;
-  /* Texto branco */
-  color:white;
-}
-
-/*ÁREA DE BUSCA*/
-
-.form-row{
-  /* Elementos lado a lado */
-  display:flex;
-  /* Centraliza */
-  justify-content:center;
-  /* Espaço entre os elementos */
-  gap:15px;
-  /* Espaço abaixo */
-  margin-bottom:30px;
-  /* Permite quebrar linha */
-  flex-wrap:wrap;
-}
-
-/* Campo de busca */
-.form-row input{
-  /* Largura fixa */
-  width:300px;
-  /* Espaçamento interno */
-  padding:12px;
-  /* Remove borda */
-  border:none;
-  /* Cantos arredondados */
-  border-radius:8px;
-  /* Remove borda azul padrão */
-  outline:none;
-}
-
-/* Botões da busca */
-.form-row button{
-  /* Espaçamento interno */
-  padding:12px 20px;
-  /* Remove borda */
-  border:none;
-  /* Bordas arredondadas */
-  border-radius:8px;
-  /* Mãozinha */
-  cursor:pointer;
-  /* Cor de fundo */
-  background:#b9dfc8;
-  /* Cor do texto */
-  color:#1f7a37;
-  /* Negrito */
-  font-weight:bold;
-  /* Animação */
-  transition:0.3s;
-}
-
-/* Hover */
-.form-row button:hover{
-  /* Fundo verde */
-  background:#4fa36b;
-  /* Texto branco */
-  color:white;
-}
-
-/*TABELA*/
-
-table{
-  /* Ocupa quase toda a tela */
-  width:95%;
-  /* Centraliza */
-  margin:auto;
-  /* Remove espaços entre células */
-  border-collapse:collapse;
-  /* Fundo branco */
-  background:white;
-  /* Texto preto */
-  color:black;
-  /* Bordas arredondadas */
-  border-radius:10px;
-  /* Faz o radius funcionar */
-  overflow:hidden;
-  /* Sombra */
-  box-shadow:0 0 20px rgba(0,0,0,0.2);
-}
-
-/* Cabeçalho */
-th{
-  /* Fundo verde */
-  background:#1f7a37;
-  /* Texto branco */
-  color:white;
-  /* Espaçamento interno */
-  padding:14px;
-}
-
-/* Células */
-td{
-  /* Espaçamento interno */
-  padding:12px;
-  /* Borda */
-  border:1px solid #ddd;
-  /* Texto alinhado à esquerda */
-  text-align:left;
-  /* Alinha conteúdo no topo */
-  vertical-align:top;
-}
-
-/* Linhas pares */
-tr:nth-child(even){
-  /* Cinza claro */
-  background:#f5f5f5;
-}
-
-/* Hover da linha */
-tr:hover{
-  /* Verde clarinho */
-  background:#e8f5e9;
-}
-
-/*COLUNAS GRANDES*/
-
-/* Pergunta, resposta e comentário */
-td:nth-child(4),
-td:nth-child(5),
-td:nth-child(6){
-  /* Largura máxima */
-  max-width:350px;
-  /* Permite quebra de linha */
-  white-space:pre-wrap;
-}
-
-/*LINKS */
-
-.form-row a{
-  text-decoration:none;
-}
-.form-row a button{
-  /* Tamanho mínimo */
-  min-width:120px;
-}
-
-.temas {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr); /* 5 colunas */
-  gap: 10px;
-  margin-top: 4px;
-  margin-bottom: 40px;
-}
-
-/* CARD */
-.card {
-  background: #b9dfc842;
-  color: #ebfff0;
+.nav-buttons button {
+  min-width: 120px;
+  padding: 12px 20px;
+  border: none;
   border-radius: 12px;
-  padding: 10px;
+  cursor: pointer;
+  background: #1F6542;
+  color: white;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.nav-buttons button:hover {
+  background: #183D2B;
+}
+
+/* CARDS DE TEMAS */
+.temas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+  margin-bottom: 35px;
+}
+
+.card {
+  flex: 1 1 160px;
+  max-width: 210px;
+  min-height: 150px;
+  background: #FFFFFF;
+  color: #254B34;
+  border: 1px solid #E5EEE6;
+  border-radius: 19px;
+  padding: 18px 12px;
   cursor: pointer;
   transition: 0.3s;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
 }
 
-/* hover do card */
 .card:hover {
-  background: #4fa36b;
-  color: white;
+  transform: translateY(-4px);
+  border-color: #36A66A;
+  box-shadow: 0 5px 15px #183D2B15;
 }
 
-/* círculo da imagem */
+/* CÍRCULO DAS IMAGENS */
 .circulo {
-  width: 70px;
-  height: 70px;
-  border-radius: 50%;
-  background: white;
+  width: 65px;
+  height: 65px;
+  border-radius: 16px;
+  background: #DCEFE1;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
-/* imagem dentro do círculo */
 .circulo img {
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
 }
 
-/* RESPONSIVIDADE*/
+.card h3 {
+  font-size: 14px;
+  font-weight: 800;
+  color: #254B34;
+}
 
-@media(max-width:900px){
-  /* Diminui o título */
-  .conteudo h1{
-    font-size:30px;
+/* ÁREA DE BUSCA */
+.form-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.form-row input {
+  width: 300px;
+  padding: 13px 16px;
+  border: 1px solid #DCE8DE;
+  border-radius: 12px;
+  outline: none;
+  background: white;
+  font-size: 14px;
+}
+
+.form-row input:focus {
+  border-color: #36A66A;
+}
+
+.form-row button {
+  padding: 13px 20px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: #1F6542;
+  color: white;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.form-row button:hover {
+  background: #183D2B;
+}
+
+.form-row a {
+  text-decoration: none;
+}
+
+/* TABELA */
+table {
+  width: 95%;
+  margin: auto;
+  border-collapse: collapse;
+  background: white;
+  color: #254B34;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px #183D2B15;
+}
+
+th {
+  background: #1F6542;
+  color: white;
+  padding: 15px;
+  font-size: 14px;
+}
+
+td {
+  padding: 13px;
+  border: 1px solid #E5EEE6;
+  text-align: left;
+  vertical-align: top;
+  font-size: 13px;
+}
+
+tr:nth-child(even) {
+  background: #F5F9F5;
+}
+
+tr:hover {
+  background: #E4F1E6;
+}
+
+/* PERGUNTA, RESPOSTA E COMENTÁRIO */
+td:nth-child(4),
+td:nth-child(5),
+td:nth-child(6) {
+  max-width: 350px;
+  white-space: pre-wrap;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+
+  .conteudo {
+    padding: 22px 15px;
   }
-  /* Input e botões ficam em coluna */
-  .form-row{
-    flex-direction:column;
-    align-items:center;
+
+  .conteudo h1 {
+    font-size: 25px;
   }
-  /* Permite rolar a tabela */
-  table{
-    display:block;
-    overflow-x:auto;
+
+  .nav-buttons {
+    gap: 8px;
   }
+
+  .nav-buttons button {
+    min-width: 95px;
+    padding: 11px 13px;
+  }
+
   .temas {
-  grid-template-columns: repeat(2, 1fr);
-}
+    gap: 10px;
+  }
+
+  .card {
+    flex: 1 1 135px;
+    min-height: 135px;
+  }
+
+  .form-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-row input {
+    width: 100%;
+  }
+
+  .form-row button {
+    width: 100%;
+  }
+
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  th,
+  td {
+    min-width: 130px;
+  }
 }

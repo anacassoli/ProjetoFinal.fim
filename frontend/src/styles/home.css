@@ -1,120 +1,228 @@
-/* Container principal */
+
+/* CONTAINER PRINCIPAL */
 .container {
-  /* Altura mínima da tela */
   min-height: 100vh;
-  /* Flexbox */
+  background: #F5F9F5;
+  padding: 35px 7%;
+  box-sizing: border-box;
+}
+
+/* CABEÇALHO */
+.header {
   display: flex;
-  /* Elementos em coluna */
-  flex-direction: column;
-  /* Centraliza verticalmente */
-  justify-content: center;
-  /* Centraliza horizontalmente */
+  justify-content: space-between;
   align-items: center;
-  /* Centraliza textos */
-  text-align: center;
-  /* Espaçamento interno */
-  padding: 40px;
-  /* Fundo com imagem e camada branca transparente */
-  background:
-  linear-gradient(
-    rgba(255,255,255,0.35),
-    rgba(255,255,255,0.35)
-  ),
-  url("https://images.vexels.com/media/users/3/315263/raw/ca83aec633aca5b3845da0aaa3c6822e-fundo-infantil-de-animais-fofos.jpg");
-  /* Faz imagem ocupar toda área */
-  background-size: cover;
-  /* Centraliza imagem */
-  background-position: center;
-}
-
-/* Título principal */
-.container h1 {
-  /* Tamanho da fonte */
-  font-size: 48px;
-  /* Cor verde */
-  color: #1b5e20;
-  /* Espaço abaixo */
-  margin-bottom: 15px;
-}
-
-/* Texto abaixo do título */
-.container p {
-  /* Tamanho da fonte */
-  font-size: 18px;
-  /* Cor verde */
-  color: #2e7d32;
-  /* Espaço abaixo */
   margin-bottom: 35px;
-  /* Negrito */
-  font-weight: bold;
 }
 
-/* Área dos botões */
-.botoes {
-  /* Botões lado a lado */
-  display: flex;
-  /* Espaço entre eles */
-  gap: 20px;
-  /* Quebra linha se necessário */
-  flex-wrap: wrap;
-  /* Centraliza */
-  justify-content: center;
+.logo {
+  font-size: 29px;
+  font-weight: 900;
+  color: #183D2B;
+  margin: 0;
 }
 
-/* Botões */
-.botao {
-  /* Fundo verde */
-  background: #3c8340;
-  /* Texto branco */
-  color: white;
-  /* Espaçamento interno */
-  padding: 15px 28px;
-  /* Remove sublinhado */
-  text-decoration: none;
-  /* Bordas arredondadas */
-  border-radius: 30px;
-  /* Tamanho da fonte */
-  font-size: 16px;
-  /* Negrito */
-  font-weight: bold;
+.logo span {
+  color: #36A66A;
+}
+
+.subtitle {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #789080;
+  font-weight: 700;
+  margin-top: 5px;
 }
 
 /* BOTÃO SAIR */
-
-.logout-btn{
-  /* Fixa no canto superior direito */
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  padding: 10px 18px;
-  background: #c62828;
+.logout-btn {
+  padding: 11px 22px;
+  background: #1F6542;
   color: white;
   border: none;
-  border-radius: 8px;
+  border-radius: 12px;
   font-weight: bold;
   cursor: pointer;
+  transition: 0.3s;
 }
 
-/* Hover */
-.logout-btn:hover{
-  background: #b71c1c;
+.logout-btn:hover {
+  background: #183D2B;
 }
 
-/* Responsividade */
-@media(max-width:768px){
-  .container h1{
-    font-size: 36px;
+/* BOAS-VINDAS */
+.welcome {
+  background: #1F6542;
+  border-radius: 24px;
+  padding: 30px;
+  margin-bottom: 35px;
+  color: white;
+}
+
+.welcome-small {
+  color: #B9E5C6;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+
+.welcome h2 {
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.welcome h2 span {
+  color: #A9E6B8;
+}
+
+.welcome-description {
+  color: #E0F1E4;
+  font-size: 14px;
+  line-height: 22px;
+  margin-top: 15px;
+}
+
+.decorative {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.decorative span {
+  font-size: 25px;
+  background: #FFFFFF20;
+  padding: 10px;
+  border-radius: 13px;
+}
+
+/* CONTEÚDOS */
+.contents {
+  margin-bottom: 30px;
+}
+
+.section-header {
+  margin-bottom: 18px;
+}
+
+.section-header h2 {
+  color: #183D2B;
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.section-header p {
+  color: #829187;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+/* CARDS */
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.botao {
+  flex: 1;
+  min-width: 190px;
+  background: #FFFFFF;
+  border: 1px solid #E5EEE6;
+  border-radius: 19px;
+  padding: 22px;
+  text-decoration: none;
+  transition: 0.3s;
+  box-sizing: border-box;
+}
+
+.botao:hover {
+  transform: translateY(-4px);
+  border-color: #36A66A;
+  box-shadow: 0 5px 15px #183D2B15;
+}
+
+.card-emoji {
+  font-size: 29px;
+}
+
+.botao h3 {
+  color: #254B34;
+  font-size: 17px;
+  font-weight: 800;
+  margin: 13px 0 6px;
+}
+
+.botao p {
+  color: #87958B;
+  font-size: 12px;
+  line-height: 18px;
+  margin: 0;
+}
+
+/* CARD VESTIBULAR */
+.exam-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #E4F1E6;
+  padding: 20px;
+  border-radius: 19px;
+  margin-top: 25px;
+}
+
+.exam-emoji {
+  font-size: 32px;
+}
+
+.exam-card h3 {
+  font-size: 15px;
+  font-weight: 800;
+  color: #24563A;
+  margin: 0 0 6px;
+}
+
+.exam-card p {
+  font-size: 12px;
+  color: #668171;
+  line-height: 18px;
+  margin: 0;
+}
+
+/* RODAPÉ */
+.footer {
+  text-align: center;
+  color: #9AA99D;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-top: 35px;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+
+  .container {
+    padding: 22px;
   }
-  .container p{
-    font-size: 16px;
+
+  .welcome {
+    padding: 23px;
   }
-  .botoes{
-    /* Botões um abaixo do outro no celular */
+
+  .welcome h2 {
+    font-size: 27px;
+  }
+
+  .botoes {
     flex-direction: column;
+  }
+
+  .botao {
     width: 100%;
-    max-width: 250px;
   }
-  .botao{
-    text-align: center;
-  }
+
 }

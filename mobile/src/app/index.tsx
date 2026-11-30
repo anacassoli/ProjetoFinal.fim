@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   View,
   Text,
@@ -8,6 +8,7 @@ import {
   StatusBar,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { supabase } from '../supabase';
 
 const temas = [
   { emoji: '🧬', nome: 'Genética', descricao: 'DNA, genes e hereditariedade' },
@@ -17,6 +18,22 @@ const temas = [
 ];
 
 export default function HomeScreen() {
+    useEffect(() => {
+    async function testarConexao() {
+      const { data, error } = await supabase
+        .from('temas')
+        .select('*')
+        .limit(1);
+
+      if (error) {
+        console.log('Erro na conexão:', error.message);
+      } else {
+        console.log('Supabase conectado!', data);
+      }
+    }
+
+    testarConexao();
+  }, []);
   return (
     <SafeAreaView style={styles.safeArea}>
 

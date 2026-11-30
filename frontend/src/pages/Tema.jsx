@@ -1,166 +1,294 @@
+
 import { useEffect, useState } from "react";
-import { getAll, getByTema } from "../services/api";
-import Tabela from "../components/Tabela";
-import "../styles/enunciados.css";
+import { getAll } from "../services/api";
+import "../styles/consulta.css";
 
 export default function Tema() {
 
-useEffect(() => { //serve para executar um código automaticamente.
+  const [questoes, setQuestoes] = useState([]);
+  const [carregando, setCarregando] = useState(true);
+  const [erro, setErro] = useState("");
+  const [questaoAberta, setQuestaoAberta] = useState(null);
 
-    const token = localStorage.getItem("jwtToken"); // Busca o token JWT salvo no navegador após o login
+  const [pesquisa, setPesquisa] = useState("");
+  const [temaSelecionado, setTemaSelecionado] = useState("Todos");
+  const [anoSelecionado, setAnoSelecionado] = useState("Todos");
+  const [vestibularSelecionado, setVestibularSelecionado] = useState("Todos");
 
-    if (!token) { // se não existir token, o usuário não fez logout ou não tem autenticação
-      window.location.href = "/"; // redireciona para a página de login
+  // Verifica o login e carrega as questões
+  useEffect(() => {
+    const token = localStorage.getItem("jwtToken");
+
+    if (!token) {
+      window.location.href = "/";
+      return;
     }
 
+    buscarQuestoes();
   }, []);
 
-  /*ESTADOS*/
-  // Guarda as questões vindas do backend
-  const [data, setData] = useState([]);
-  // Guarda o texto digitado no input de busca
-  const [search, setSearch] = useState("");
+  // Busca todas as questões pelo backend
+  async function buscarQuestoes() {
+    try {
+      setCarregando(true);
+      setErro("");
 
-
-  /*CARREGAR TODAS AS QUESTÕES*/
-  // Busca todas as questões no backend
-  async function loadAll() {
-    setData(await getAll());
+      const dados = await getAll();
+      setQuestoes(Array.isArray(dados) ? dados : []);
+    } catch (error) {
+      setErro(error.message || "Não foi possível carregar as questões.");
+    } finally {
+      setCarregando(false);
+    }
   }
 
+  // Cria as opções dos filtros a partir das questões
+  const temas = [
+    "Todos",
+    ...new Set(questoes.map(q => q.nome_tema).filter(Boolean))
+  ];
 
-  /*BUSCAR POR TEMA*/
-  // Busca questões filtrando pelo tema digitado
-  async function searchTema() {
-  // Se o input estiver vazio, carrega tudo
-  if (!search) return loadAll();
-  // Caso contrário, busca pelo tema informado
-  setData(await getByTema(search));
+  const anos = [
+    "Todos",
+    ...new Set(questoes.map(q => String(q.ano_vest)).filter(Boolean))
+  ];
+
+  const vestibulares = [
+    "Todos",
+    ...new Set(questoes.map(q => q.nome).filter(Boolean))
+  ];
+
+  // Filtra as questões
+  const questoesFiltradas = questoes.filter(questao => {
+    const texto = pesquisa.toLowerCase();
+
+    const correspondePesquisa =
+      questao.nome?.toLowerCase().includes(texto) ||
+      questao.enun_qst?.toLowerCase().includes(texto);
+
+    const correspondeTema =
+      temaSelecionado === "Todos" ||
+      questao.nome_tema === temaSelecionado;
+
+    const correspondeAno =
+      anoSelecionado === "Todos" ||
+      String(questao.ano_vest) === anoSelecionado;
+
+    const correspondeVestibular =
+      vestibularSelecionado === "Todos" ||
+      questao.nome === vestibularSelecionado;
+
+    return (
+      correspondePesquisa &&
+      correspondeTema &&
+      correspondeAno &&
+      correspondeVestibular
+    );
+  });
+
+  // Limpa os filtros e a pesquisa
+  function limparFiltros() {
+    setPesquisa("");
+    setTemaSelecionado("Todos");
+    setAnoSelecionado("Todos");
+    setVestibularSelecionado("Todos");
+    setQuestaoAberta(null);
   }
 
+  // Cria os botões de cada filtro
+  function mostrarOpcoes(titulo, opcoes, selecionado, selecionar) {
+    return (
+      <div className="filter-section">
 
-  /*EXECUÇÃO INICIAL (AO ABRIR A PÁGINA)*/
-  // Executa apenas uma vez quando a página carrega
-  useEffect(() => {
-  loadAll();
-  }, []);
+        <h3 className="filter-title">{titulo}</h3>
 
+        <div className="filter-options">
+          {opcoes.map((opcao, index) => (
+            <button
+              key={`${opcao}-${index}`}
+              className={`filter-button ${
+                selecionado === opcao ? "active" : ""
+              }`}
+              onClick={() => selecionar(opcao)}
+            >
+              {opcao}
+            </button>
+          ))}
+        </div>
 
-  /*RENDERIZAÇÃO DA PÁGINA*/
+      </div>
+    );
+  }
+
   return (
-  <div className="conteudo">
-  {/*TÍTULO*/}
-  <h1>Questões por Tema</h1>
+    <div className="consulta-container">
 
-  {/*NAVEGAÇÃO ENTRE PÁGINAS*/}
-  <div className="nav-buttons">
-  <a href="/home">
-  <button>Home</button>
-  </a>
+      {/* CABEÇALHO */}
+      <header className="consulta-header">
 
-  <a href="/ano">
-  <button>Ano</button>
-  </a>
+        <h1 className="consulta-logo">
+          Bio<span>Vest</span>
+        </h1>
 
-  <a href="/vestibular">
-  <button>Vestibular</button>
-  </a>
-  </div>
+        <nav className="consulta-nav">
+  <a href="/home">Home</a>
+</nav>
 
- {/*CARDS DE TEMAS (FILTRO RÁPIDO)*/}
- <section className="temas">
-  <div className="card" onClick={() => searchTema("Fisiologia Humana")}>
-  <div className="circulo">
-  <img src="https://cdn-icons-png.flaticon.com/512/2966/2966486.png" alt="Fisiologia Humana" />
-  </div>
-  <h3>Fisiologia Humana</h3>
-  </div>
+      </header>
 
-  <div className="card" onClick={() => searchTema("Genética e Biotecnologia")}>
-  <div className="circulo">
-  <img src="https://cdn-icons-png.flaticon.com/512/4178/4178680.png" alt="Genética" />
-  </div>
-  <h3>Genética e Biotecnologia</h3>
-  </div>
+      {/* TÍTULO */}
+      <section className="consulta-intro">
 
-  <div className="card" onClick={() => searchTema("Citologia")}>
-  <div className="circulo">
-  <img src="https://cdn-icons-png.flaticon.com/256/10202/10202686.png" alt="Citologia" />
-  </div>
-  <h3>Citologia</h3>
-  </div>
+        <h2>Explore as questões</h2>
 
-  <div className="card" onClick={() => searchTema("Metabolismo Energético")}>
-  <div className="circulo">
-  <img src="https://cdn-icons-png.flaticon.com/512/1048/1048941.png" alt="Metabolismo" />
-  </div>
-  <h3>Metabolismo Energético</h3>
-  </div>
+        <p>
+          Pesquise e pratique seus conhecimentos de Biologia.
+        </p>
 
-  <div className="card" onClick={() => searchTema("Evolução")}>
-  <div className="circulo">
-  <img src="https://cdn-icons-png.flaticon.com/512/5660/5660272.png" alt="Evolução" />
-  </div>
-  <h3>Evolução</h3>
-  </div>
+      </section>
 
-  <div className="card" onClick={() => searchTema("Zoologia")}>
-  <div className="circulo">
-  <img src="https://cdn-icons-png.flaticon.com/512/3069/3069172.png" alt="Zoologia" />
-  </div>
-  <h3>Zoologia</h3>
-  </div>
+      {/* PESQUISA */}
+      <div className="search-box">
 
-  <div className="card" onClick={() => searchTema("Botânica")}>
-  <div className="circulo">
-  <img src="https://cdn-icons-png.flaticon.com/512/765/765613.png" alt="Botânica" />
-  </div>
-  <h3>Botânica</h3>
-  </div>
+        <span className="search-icon">⌕</span>
 
-   <div className="card" onClick={() => searchTema("Microbiologia")}>
-   <div className="circulo">
-   <img src="https://cdn-icons-png.flaticon.com/512/4178/4178690.png" alt="Microbiologia" />
-   </div>
-   <h3>Microbiologia</h3>
-   </div>
+        <input
+          type="text"
+          placeholder="Pesquisar questões..."
+          value={pesquisa}
+          onChange={(e) => setPesquisa(e.target.value)}
+        />
 
-   <div className="card" onClick={() => searchTema("Ecologia")}>
-   <div className="circulo">
-   <img src="https://cdn-icons-png.flaticon.com/512/4284/4284490.png" alt="Ecologia" />
-   </div>
-    <h3>Ecologia</h3>
-    </div>
+      </div>
 
-    <div className="card" onClick={() => searchTema("Bioquímica")}>
-    <div className="circulo">
-    <img src="https://cdn-icons-png.flaticon.com/512/6166/6166904.png" alt="Bioquímica" />
-    </div>
-    <h3>Bioquímica</h3>
-    </div>
+      {/* FILTROS */}
+      <section className="filters">
 
-    </section>
+        {mostrarOpcoes(
+          "Tema",
+          temas,
+          temaSelecionado,
+          setTemaSelecionado
+        )}
 
-    {/* FILTRO POR TEXTO*/}
-    <div className="form-row">
-    {/* Input de busca por tema */}
-    <input
-    placeholder="Digite um tema..."
-    value={search}
-    onChange={(e) => setSearch(e.target.value)}
-    />
-    {/* Botão de busca manual */}
-    <button onClick={searchTema}>
-     Buscar
-    </button>
-    {/* Botão para resetar filtros */}
-    <button onClick={loadAll}>
-     Mostrar Todas
-    </button>
-    </div>
+        {mostrarOpcoes(
+          "Ano",
+          anos,
+          anoSelecionado,
+          setAnoSelecionado
+        )}
 
-    {/*TABELA DE RESULTADOS*/}
-    <Tabela data={data} />
+        {mostrarOpcoes(
+          "Vestibular",
+          vestibulares,
+          vestibularSelecionado,
+          setVestibularSelecionado
+        )}
+
+      </section>
+
+      <button
+        className="clear-button"
+        onClick={limparFiltros}
+      >
+        Limpar pesquisas e filtros
+      </button>
+
+      {/* RESULTADOS */}
+      <section className="results">
+
+        <div className="results-header">
+
+          <h2>Questões encontradas</h2>
+
+          <p>
+            {questoesFiltradas.length} resultado(s)
+          </p>
+
+        </div>
+
+        {carregando && (
+          <p className="loading">
+            Carregando questões...
+          </p>
+        )}
+
+        {erro !== "" && (
+          <div className="error-message">
+
+            <p>{erro}</p>
+
+            <button onClick={buscarQuestoes}>
+              Tentar novamente
+            </button>
+
+          </div>
+        )}
+
+        {!carregando && !erro && questoesFiltradas.length === 0 && (
+          <p className="empty-message">
+            Nenhuma questão encontrada.
+          </p>
+        )}
+
+        {!carregando && questoesFiltradas.map((questao, index) => (
+
+          <article
+            className="question-card"
+            key={questao.num_qst ?? index}
+          >
+
+            <div className="question-info">
+
+              <h3>{questao.nome_tema}</h3>
+
+              <p>
+                {questao.nome} • {questao.ano_vest}
+              </p>
+
+            </div>
+
+            <p className="question-text">
+              {questao.enun_qst}
+            </p>
+
+            <button
+              className="answer-button"
+              onClick={() =>
+                setQuestaoAberta(
+                  questaoAberta === questao.num_qst
+                    ? null
+                    : questao.num_qst
+                )
+              }
+            >
+              {questaoAberta === questao.num_qst
+                ? "Ocultar resposta"
+                : "Ver resposta"}
+            </button>
+
+            {questaoAberta === questao.num_qst && (
+
+              <div className="answer-box">
+
+                <h4>Resposta</h4>
+
+                <p>{questao.enun_res}</p>
+
+                <h4>Comentário</h4>
+
+                <p>{questao.comentario}</p>
+
+              </div>
+
+            )}
+
+          </article>
+
+        ))}
+
+      </section>
+
     </div>
   );
 }
