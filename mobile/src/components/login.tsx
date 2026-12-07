@@ -12,38 +12,44 @@ import {
 } from 'react-native';
 
 import { login } from '../services/api';
-
+// Define as propriedades recebidas pelo componente
 type Props = {
   onLogin: () => void;
 };
-
+// Tela de login do aplicativo BioVest
 export default function LoginScreen({ onLogin }: Props) {
+  // Armazena os dados digitados pelo usuário
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  // Controla as mensagens de erro e o carregamento
   const [mensagem, setMensagem] = useState('');
   const [carregando, setCarregando] = useState(false);
-
+// Função responsável por realizar o login
   async function handleLogin() {
+     // Verifica se os campos foram preenchidos
     if (!email || !password) {
       setMensagem('Preencha o e-mail e a senha.');
       return;
     }
-
+// Ativa o carregamento e limpa mensagens anteriores
     try {
       setCarregando(true);
       setMensagem('');
-
+// Envia os dados para a API realizar a autenticação
       await login(email, password);
-
+// Executa a função após o login bem-sucedido
       onLogin();
     } catch (error) {
+      // Exibe mensagem caso ocorra algum erro no login
       setMensagem('E-mail ou senha incorretos.');
     } finally {
+      // Finaliza o carregamento independentemente do resultado
       setCarregando(false);
     }
   }
 
   return (
+    // Ajusta a tela para evitar que o teclado cubra os campos
     <KeyboardAvoidingView
       style={styles.container}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -88,6 +94,7 @@ export default function LoginScreen({ onLogin }: Props) {
           <Text style={styles.error}>{mensagem}</Text>
         )}
 
+{/* Botão responsável por iniciar o login */}
         <Pressable
           style={styles.button}
           onPress={handleLogin}
@@ -104,6 +111,7 @@ export default function LoginScreen({ onLogin }: Props) {
   );
 }
 
+// Estilização dos componentes da tela de login
 const styles = StyleSheet.create({
   container: {
     flex: 1,
