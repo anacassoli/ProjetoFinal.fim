@@ -13,6 +13,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { supabase } from '../supabase';
 
+// Define a estrutura dos dados de cada questão
 type Questao = {
   num_qst: number;
   nome_tema: string;
@@ -23,81 +24,103 @@ type Questao = {
   comentario: string;
 };
 
+// Tela responsável pela pesquisa e visualização das questões
 export default function ExploreScreen() {
+
+  // Armazena as questões e controla o carregamento e possíveis erros
   const [questoes, setQuestoes] = useState<Questao[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState('');
+
+  // Controla qual questão está aberta para exibir a resposta
   const [questaoAberta, setQuestaoAberta] = useState<number | null>(null);
 
+  // Armazena os valores da pesquisa e dos filtros selecionados
   const [pesquisa, setPesquisa] = useState('');
   const [temaSelecionado, setTemaSelecionado] = useState('Todos');
   const [anoSelecionado, setAnoSelecionado] = useState('Todos');
   const [vestibularSelecionado, setVestibularSelecionado] = useState('Todos');
 
+  // Executa a busca das questões quando a tela é carregada
   useEffect(() => {
     buscarQuestoes();
   }, []);
 
+  // Função responsável por buscar as questões no Supabase
   async function buscarQuestoes() {
     try {
       setCarregando(true);
       setErro('');
 
+      // Consulta a view buscatudo e organiza as questões pelo número
       const { data, error } = await supabase
         .from('buscatudo')
         .select('*')
         .order('num_qst', { ascending: true });
 
+      // Verifica se ocorreu algum erro na consulta
       if (error) {
         throw error;
       }
 
+      // Armazena os dados retornados pelo banco
       setQuestoes(data || []);
     } catch (error) {
+      // Exibe a mensagem correspondente caso a consulta falhe
       setErro(
         error instanceof Error
           ? error.message
           : 'Não foi possível carregar as questões.'
       );
     } finally {
+      // Finaliza o carregamento após a consulta
       setCarregando(false);
     }
   }
 
+  // Cria a lista de temas disponíveis nas questões
   const temas = [
     'Todos',
     ...new Set(questoes.map(q => q.nome_tema).filter(Boolean)),
   ];
 
+  // Cria a lista de anos disponíveis
   const anos = [
     'Todos',
     ...new Set(questoes.map(q => String(q.ano_vest)).filter(Boolean)),
   ];
 
+  // Cria a lista de vestibulares disponíveis
   const vestibulares = [
     'Todos',
     ...new Set(questoes.map(q => q.nome).filter(Boolean)),
   ];
 
+  // Filtra as questões conforme a pesquisa e as opções selecionadas
   const questoesFiltradas = questoes.filter(questao => {
     const texto = pesquisa.toLowerCase();
 
+    // Verifica se o texto pesquisado aparece no vestibular ou enunciado
     const correspondePesquisa =
       questao.nome?.toLowerCase().includes(texto) ||
       questao.enun_qst?.toLowerCase().includes(texto);
 
+    // Verifica se a questão corresponde ao tema selecionado
     const correspondeTema =
       temaSelecionado === 'Todos' ||
       questao.nome_tema === temaSelecionado;
 
+    // Verifica se a questão corresponde ao ano selecionado
     const correspondeAno =
       anoSelecionado === 'Todos' ||
       String(questao.ano_vest) === anoSelecionado;
 
+    // Verifica se a questão corresponde ao vestibular selecionado
     const correspondeVestibular =
       vestibularSelecionado === 'Todos' ||
       questao.nome === vestibularSelecionado;
 
+    // Retorna somente as questões que atendem a todos os filtros
     return (
       correspondePesquisa &&
       correspondeTema &&
@@ -106,6 +129,7 @@ export default function ExploreScreen() {
     );
   });
 
+  // Limpa a pesquisa e retorna todos os filtros para o padrão
   function limparFiltros() {
     setPesquisa('');
     setTemaSelecionado('Todos');
@@ -114,6 +138,7 @@ export default function ExploreScreen() {
     setQuestaoAberta(null);
   }
 
+  // Função reutilizável para exibir as opções de cada filtro
   function mostrarOpcoes(
     titulo: string,
     opcoes: string[],
@@ -124,6 +149,7 @@ export default function ExploreScreen() {
       <View style={styles.filterSection}>
         <Text style={styles.filterTitle}>{titulo}</Text>
 
+        {/* Exibe as opções horizontalmente */}
         <ScrollView horizontal showsHorizontalScrollIndicator={false}>
           {opcoes.map((opcao, index) => (
             <Pressable
@@ -150,10 +176,12 @@ export default function ExploreScreen() {
   }
 
   return (
+    // Área principal da tela, respeitando os limites do dispositivo
     <SafeAreaView style={styles.safeArea}>
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={styles.container}>
 
+          {/* Identidade visual do aplicativo */}
           <Text style={styles.logo}>
             Bio<Text style={styles.logoGreen}>Vest</Text>
           </Text>
@@ -164,7 +192,7 @@ export default function ExploreScreen() {
             Pesquise e pratique seus conhecimentos de Biologia.
           </Text>
 
-          {/* PESQUISA */}
+          {/* CAMPO DE PESQUISA */}
           <View style={styles.searchBox}>
             <Text style={styles.searchIcon}>⌕</Text>
 
@@ -177,7 +205,9 @@ export default function ExploreScreen() {
             />
           </View>
 
-          {/* FILTROS */}
+          {/* FILTROS DE PESQUISA */}
+
+          {/* Filtro por tema */}
           {mostrarOpcoes(
             'Tema',
             temas,
@@ -185,6 +215,7 @@ export default function ExploreScreen() {
             setTemaSelecionado
           )}
 
+          {/* Filtro por ano */}
           {mostrarOpcoes(
             'Ano',
             anos,
@@ -192,6 +223,7 @@ export default function ExploreScreen() {
             setAnoSelecionado
           )}
 
+          {/* Filtro por vestibular */}
           {mostrarOpcoes(
             'Vestibular',
             vestibulares,
@@ -199,6 +231,7 @@ export default function ExploreScreen() {
             setVestibularSelecionado
           )}
 
+          {/* Botão para limpar todos os filtros */}
           <Pressable
             style={styles.clearButton}
             onPress={limparFiltros}
@@ -208,17 +241,19 @@ export default function ExploreScreen() {
             </Text>
           </Pressable>
 
-          {/* RESULTADOS */}
+          {/* RESULTADOS DA PESQUISA */}
           <View style={styles.resultsHeader}>
             <Text style={styles.resultsTitle}>
               Questões encontradas
             </Text>
 
+            {/* Exibe a quantidade de questões encontradas */}
             <Text style={styles.resultsCount}>
               {questoesFiltradas.length} resultado(s)
             </Text>
           </View>
 
+          {/* Indicador exibido enquanto as questões são carregadas */}
           {carregando && (
             <ActivityIndicator
               size="large"
@@ -227,6 +262,7 @@ export default function ExploreScreen() {
             />
           )}
 
+          {/* Mensagem de erro e botão para tentar novamente */}
           {erro !== '' && (
             <View>
               <Text style={styles.error}>{erro}</Text>
@@ -242,17 +278,20 @@ export default function ExploreScreen() {
             </View>
           )}
 
+          {/* Mensagem exibida quando nenhum resultado é encontrado */}
           {!carregando && !erro && questoesFiltradas.length === 0 && (
             <Text style={styles.empty}>
               Nenhuma questão encontrada.
             </Text>
           )}
 
+          {/* LISTA DE QUESTÕES */}
           {!carregando && questoesFiltradas.map((questao, index) => (
             <View
               key={questao.num_qst ?? index}
               style={styles.card}
             >
+              {/* Informações sobre o tema e o vestibular */}
               <View style={styles.info}>
                 <Text style={styles.theme}>
                   {questao.nome_tema}
@@ -263,10 +302,12 @@ export default function ExploreScreen() {
                 </Text>
               </View>
 
+              {/* Exibe o enunciado da questão */}
               <Text style={styles.question}>
                 {questao.enun_qst}
               </Text>
 
+              {/* Botão para mostrar ou ocultar a resposta */}
               <Pressable
                 style={styles.button}
                 onPress={() =>
@@ -282,6 +323,7 @@ export default function ExploreScreen() {
                 </Text>
               </Pressable>
 
+              {/* Exibe a resposta e o comentário da questão selecionada */}
               {questaoAberta === index && (
                 <View style={styles.answer}>
                   <Text style={styles.answerTitle}>
@@ -310,6 +352,7 @@ export default function ExploreScreen() {
   );
 }
 
+// Estilização dos componentes da tela de exploração
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
