@@ -4,12 +4,14 @@ import { getAll } from "../services/api";
 import "../styles/consulta.css";
 
 export default function Tema() {
+   // Armazena as questões, o carregamento, os erros e a resposta aberta.
 
   const [questoes, setQuestoes] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
   const [questaoAberta, setQuestaoAberta] = useState(null);
 
+// Armazena os valores da pesquisa e dos filtros.
   const [pesquisa, setPesquisa] = useState("");
   const [temaSelecionado, setTemaSelecionado] = useState("Todos");
   const [anoSelecionado, setAnoSelecionado] = useState("Todos");
@@ -18,10 +20,12 @@ export default function Tema() {
   // Verifica o login e carrega as questões
   useEffect(() => {
     const token = localStorage.getItem("jwtToken");
+    //procura o token de autenticação do usuário.
 
     if (!token) {
       window.location.href = "/";
       return;
+      //se não existir um token, redireciona o usuário para pagina de login.
     }
 
     buscarQuestoes();
@@ -33,6 +37,7 @@ export default function Tema() {
       setCarregando(true);
       setErro("");
 
+      // await espera a resposta da função getAll, que consulta a API.
       const dados = await getAll();
       setQuestoes(Array.isArray(dados) ? dados : []);
     } catch (error) {
