@@ -1,8 +1,5 @@
-
 require("dotenv").config();
-
 const { Pool } = require("pg");
-
 const pool = new Pool({
   user: process.env.DB_USER,
   host: process.env.DB_HOST,
@@ -11,16 +8,21 @@ const pool = new Pool({
   port: Number(process.env.DB_PORT),
 
   ssl: {
+    // Desativa a verificação do certificado do servidor.
     rejectUnauthorized: false
   },
 
   connectionTimeoutMillis: 15000
 });
 
+// Executa uma consulta simples para verificar se a conexão com o banco está funcionando.
 pool.query("SELECT 1")
+
+  // Caso a conexão seja realizada com sucesso, exibe uma mensagem no console.
   .then(() => console.log("✅ PostgreSQL conectado"))
+
+  // Caso ocorra algum erro, exibe uma mensagem e a descrição do erro.
   .catch((err) =>
     console.error("❌ Erro PostgreSQL:", err.message)
   );
-
 module.exports = pool;
