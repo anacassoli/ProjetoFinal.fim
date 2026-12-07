@@ -1,56 +1,84 @@
-# Welcome to your Expo app 👋
+# BioVest Mobile – Sistema de Questões de Biologia
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## Sobre o projeto
 
-## Get started
+O **BioVest Mobile** é a versão mobile do sistema BioVest, desenvolvido para auxiliar estudantes na preparação para vestibulares por meio de questões de Biologia.
 
-1. Install dependencies
+O aplicativo permite consultar questões, visualizar enunciados, respostas e comentários, facilitando o acesso aos conteúdos pelo celular.
 
-   ```bash
-   npm install
-   ```
+O projeto foi desenvolvido como parte do curso Técnico em Desenvolvimento de Sistemas do SENAI.
 
-2. Start the app
+## Tecnologias utilizadas
 
-   ```bash
-   npx expo start
-   ```
+- React Native
+- Expo
+- TypeScript
+- Expo Router
+- Supabase
+- AsyncStorage
 
-In the output, you'll find options to open the app in a
+## Funcionalidades
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- Tela de login.
+- Autenticação de usuários.
+- Consulta de questões de Biologia.
+- Visualização dos temas.
+- Exibição de enunciados e respostas.
+- Navegação entre as telas do aplicativo.
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Estrutura do projeto
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```text
+BioVest-Mobile/
+├── src/
+│   ├── app/
+│   ├── components/
+│   ├── services/
+│   └── ...
+├── assets/
+├── app.json
+├── package.json
+└── README.md
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Como executar o projeto
 
-### Other setup steps
+### 1. Clonar o repositório
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+git clone https://github.com/anacassoli/BioVest-Mobile.git
+```
 
-## Learn more
+### 2. Entrar na pasta
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+cd BioVest-Mobile
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### 3. Instalar as dependências
 
-## Join the community
+```bash
+npm install
+```
 
-Join our community of developers creating universal apps.
+### 4. Iniciar o aplicativo
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npx expo start
+```
+
+Após iniciar, utilize o Expo Go ou um emulador Android para abrir o aplicativo.
+
+## Banco de dados
+
+O aplicativo utiliza o Supabase para acessar os dados armazenados no banco de dados PostgreSQL.
+
+## Versão Web
+
+O projeto também possui uma versão Web com backend próprio.
+
+Repositório: https://github.com/anacassoli/BioVest-Web-API
+
+## Autoria
+
+Projeto acadêmico desenvolvido por estudantes do curso Técnico em Desenvolvimento de Sistemas – SENAI.
