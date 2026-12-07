@@ -1,96 +1,88 @@
-// =========================================
-// IMPORTAÇÕES
 
-// Hook do React para controlar estados (dados que mudam na tela)
+// Importa o useState para controlar os dados da tela
 import { useState } from "react";
 
-// Função que faz requisição de login para o backend
+// Importa a função responsável pelo login na API
 import { login } from "../services/api";
 
-// Arquivo de estilo da página de login
+// Importa o estilo da página
 import "../styles/login.css";
 
-
-/*COMPONENTE LOGIN*/
-
+// Componente principal da tela de login
 export default function Login() {
 
-// Armazena o email digitado pelo usuário
-const [email, setEmail] = useState("");
-// Armazena a senha digitada pelo usuário
-const [password, setPassword] = useState("");
-// Armazena mensagens de erro ou feedback do login
-const [msg, setMsg] = useState("");
+  // Estados que armazenam o e-mail, a senha e as mensagens
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [msg, setMsg] = useState("");
 
+  // Função executada ao enviar o formulário
+  async function handleSubmit(e) {
+    e.preventDefault(); // Impede o recarregamento da página
 
-/*FUNÇÃO DE LOGIN (SUBMIT DO FORMULÁRIO)*/
+    try {
+      // Envia o e-mail e a senha para o backend
+      const data = await login(email, password);
 
-async function handleSubmit(e) {
-// Evita recarregar a página ao enviar o formulário
-e.preventDefault();
-try {
-// Envia email e senha para o backend via API
-const data = await login(email, password);
-// Salva o token JWT no localStorage do navegador
-localStorage.setItem("jwtToken", data.token);
-// Redireciona o usuário para a página principal após login
-window.location.href = "/home";
-} catch {
-// Caso ocorra erro no login, exibe mensagem na tela
-setMsg("Login inválido");
-}
-}
+      // Salva o token de autenticação recebido
+      localStorage.setItem("jwtToken", data.token);
 
+      // Redireciona para a página inicial
+      window.location.href = "/home";
 
-/*RENDERIZAÇÃO DA INTERFACE*/
-return (
-<main>
-{/* Card principal do login */}
-<div className="panel login-panel">
-<h2>Login</h2>
-{/* Mensagem de erro (só aparece se msg não estiver vazia) */}
-{msg && (
-<div className="message">
-{msg}
-</div>
-)}
+    } catch {
+      // Exibe uma mensagem caso o login não seja realizado
+      setMsg("Login inválido");
+    }
+  }
 
+  // Exibe a interface da página de login
+  return (
+    <main>
+      <div className="panel login-panel">
+        <h2>Login</h2>
 
-{/* Formulário de login */}
-<form onSubmit={handleSubmit}>
-{/* Campo de email */}
-<div className="form-row">
-<label>E-mail</label>
-<input
-type="email"
-placeholder="Digite seu e-mail"
-value={email}
-onChange={(e) => setEmail(e.target.value)}
-/>
-</div>
+        {/* Exibe a mensagem somente quando houver um erro */}
+        {msg && (
+          <div className="message">
+            {msg}
+          </div>
+        )}
 
+        {/* Formulário que recebe os dados de acesso */}
+        <form onSubmit={handleSubmit}>
 
-{/* Campo de senha */}
-<div className="form-row">
-<label>Senha</label>
-<input
-type="password"
-placeholder="Digite sua senha"
-value={password}
-onChange={(e) => setPassword(e.target.value)}
-/>
-</div>
+          {/* Campo para inserir o e-mail */}
+          <div className="form-row">
+            <label>E-mail</label>
+            <input
+              type="email"
+              placeholder="Digite seu e-mail"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+          </div>
 
+          {/* Campo para inserir a senha */}
+          <div className="form-row">
+            <label>Senha</label>
+            <input
+              type="password"
+              placeholder="Digite sua senha"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+          </div>
 
-{/* Botão de envio do formulário */}
-<div className="button-row">
-<button type="submit">
-Entrar
-</button>
-</div>
+          {/* Botão que envia os dados para realizar o login */}
+          <div className="button-row">
+            <button type="submit">
+              Entrar
+            </button>
+          </div>
 
-</form>
-</div>
-</main>
-);
+        </form>
+      </div>
+    </main>
+  );
 }
